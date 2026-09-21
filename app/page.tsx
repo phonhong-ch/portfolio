@@ -1,0 +1,215 @@
+import {
+  caseStudies,
+  demoProjects,
+  education,
+  experience,
+  profile,
+  skillGroups,
+  stats,
+} from "./content";
+
+const nav = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
+
+function SectionTitle({ id, eyebrow, title }: { id: string; eyebrow: string; title: string }) {
+  return (
+    <header className="section-head">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id}>{title}</h2>
+    </header>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+
+      <header className="topbar">
+        <div className="wrap topbar-inner">
+          <a className="brand" href="#top">
+            {profile.name}
+          </a>
+          <nav aria-label="Primary">
+            <ul className="nav">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <a href={n.href}>{n.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero wrap" id="top">
+          <p className="eyebrow">Available for new opportunities</p>
+          <h1>
+            {profile.role}{" "}
+            <span className="stack">{profile.stack}</span>
+          </h1>
+          <p className="lead">{profile.tagline}</p>
+          <div className="actions">
+            <a className="btn primary" href={profile.resumeUrl} download>
+              Download CV
+            </a>
+            <a className="btn" href={`mailto:${profile.email}`}>
+              Email me
+            </a>
+            <a className="btn ghost" href="#work">
+              See my work
+            </a>
+          </div>
+
+          <dl className="stats">
+            {stats.map((s) => (
+              <div className="stat" key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+                {s.detail && <p>{s.detail}</p>}
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="section wrap" aria-labelledby="about">
+          <SectionTitle id="about" eyebrow="About" title="What I do" />
+          <p className="prose">{profile.summary}</p>
+        </section>
+
+        <section className="section wrap" aria-labelledby="skills">
+          <SectionTitle id="skills" eyebrow="Skills" title="Tools I work with" />
+          <div className="skills">
+            {skillGroups.map((g) => (
+              <div className="card" key={g.title}>
+                <h3>{g.title}</h3>
+                <ul className="chips">
+                  {g.items.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section wrap" aria-labelledby="work">
+          <SectionTitle id="work" eyebrow="Selected work" title="Case studies" />
+          <p className="note">
+            Client code is confidential, so these are written as case studies: the problem, my
+            role, and what changed.
+          </p>
+          <div className="cases">
+            {caseStudies.map((c) => (
+              <article className="card case" key={c.title}>
+                <p className="meta">{c.context}</p>
+                <h3>{c.title}</h3>
+                <p className="role">{c.role}</p>
+                <p>{c.summary}</p>
+                <ul className="bullets">
+                  {c.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <ul className="chips">
+                  {c.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          {demoProjects.length > 0 && (
+            <>
+              <h3 className="sub">Personal projects</h3>
+              <div className="cases">
+                {demoProjects.map((p) => (
+                  <article className="card case" key={p.title}>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <ul className="chips">
+                      {p.tags.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                    <p className="links">
+                      {p.demo && <a href={p.demo}>Live demo</a>}
+                      {p.repo && <a href={p.repo}>Source</a>}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+
+        <section className="section wrap" aria-labelledby="experience">
+          <SectionTitle id="experience" eyebrow="Experience" title="Where I've worked" />
+          <ol className="timeline">
+            {experience.map((j) => (
+              <li key={`${j.company}-${j.period}`}>
+                <div className="tl-head">
+                  <h3>
+                    {j.title} <span className="at">· {j.company}</span>
+                  </h3>
+                  <p className="period">{j.period}</p>
+                </div>
+                <p className="projects">
+                  <strong>Projects:</strong> {j.projects}
+                </p>
+                <ul className="bullets">
+                  {j.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <p className="edu">
+            <strong>Education:</strong> {education.degree}, {education.school}
+          </p>
+        </section>
+
+        <section className="section wrap contact" aria-labelledby="contact">
+          <SectionTitle id="contact" eyebrow="Contact" title="Let's talk" />
+          <p className="prose">
+            Looking for a Full Stack Developer role. The quickest way to reach me is email.
+          </p>
+          <div className="actions">
+            <a className="btn primary" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            {profile.linkedin && (
+              <a className="btn" href={profile.linkedin}>
+                LinkedIn
+              </a>
+            )}
+            {profile.github && (
+              <a className="btn" href={profile.github}>
+                GitHub
+              </a>
+            )}
+            <a className="btn ghost" href={profile.resumeUrl} download>
+              Download CV
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="wrap">
+          <p>{profile.name} · {profile.role}</p>
+        </div>
+      </footer>
+    </>
+  );
+}
