@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   caseStudies,
   demoProjects,
@@ -51,22 +52,39 @@ export default function Home() {
 
       <main id="main">
         <section className="hero wrap" id="top">
-          <p className="eyebrow">Available for new opportunities</p>
-          <h1>
-            {profile.role}{" "}
-            <span className="stack">{profile.stack}</span>
-          </h1>
-          <p className="lead">{profile.tagline}</p>
-          <div className="actions">
-            <a className="btn primary" href={profile.resumeUrl} download>
-              Download CV
-            </a>
-            <a className="btn" href={`mailto:${profile.email}`}>
-              Email me
-            </a>
-            <a className="btn ghost" href="#work">
-              See my work
-            </a>
+          <div className="hero-top">
+            <div className="hero-copy">
+              <p className="eyebrow">Available for new opportunities</p>
+              <h1>
+                {profile.role}{" "}
+                <span className="stack">{profile.stack}</span>
+              </h1>
+              <p className="lead">{profile.tagline}</p>
+              <div className="actions">
+                <a className="btn primary" href={profile.resumeUrl} download>
+                  Download CV
+                </a>
+                <a className="btn" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
+                <a className="btn ghost" href="#work">
+                  See my work
+                </a>
+              </div>
+            </div>
+
+            {profile.photo && (
+              <figure className="portrait">
+                <Image
+                  src={profile.photo}
+                  alt={`Portrait of ${profile.name}`}
+                  width={720}
+                  height={1069}
+                  sizes="(max-width: 720px) 200px, 280px"
+                  loading="eager"
+                />
+              </figure>
+            )}
           </div>
 
           <dl className="stats">

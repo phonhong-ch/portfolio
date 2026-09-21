@@ -13,6 +13,7 @@ export const profile = {
   github: "", // e.g. "https://github.com/your-username"
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-username"
   resumeUrl: "/Chanwit_Phonhong_Resume.pdf",
+  photo: "/profile.webp", // set to "" to hide the portrait
 };
 
 export const stats = [

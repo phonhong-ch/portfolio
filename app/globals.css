@@ -135,6 +135,29 @@ ol {
 .hero {
   padding-block: clamp(48px, 9vw, 104px) clamp(32px, 5vw, 56px);
 }
+.hero-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(24px, 6vw, 64px);
+}
+.portrait {
+  margin: 0;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow), 12px 12px 0 var(--accent-soft);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
 .eyebrow {
   color: var(--accent);
   font-weight: 600;
@@ -423,6 +446,14 @@ h3 {
   .nav a {
     padding: 6px 8px;
     font-size: 0.88rem;
+  }
+  .hero-top {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    order: -1;
+    width: 160px;
+    box-shadow: var(--shadow), 8px 8px 0 var(--accent-soft);
   }
   .stats {
     grid-template-columns: 1fr;
