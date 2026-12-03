@@ -29,7 +29,7 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    items: ["C#", ".NET", "ASP.NET", "Node.js", "NestJS", "VB"],
+    items: ["C#", ".NET", "Node.js", "NestJS", "VB"],
   },
   {
     title: "Database",
@@ -80,10 +80,10 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     title: "Credit Risk (Smile Trade)",
-    context: "PTT Digital Solutions · Outsource · 2019 – 2023",
+    context: "Extend IT Resource · onsite PTT Digital Solutions · 2019 – 2023",
     role: "Programmer",
     summary:
-      "Moved business logic out of the database and proved it under load, keeping data accuracy intact through the change.",
+      "Converted stored procedures into C# APIs for a maintainable service layer, verified data accuracy and consistent behavior, and tested the application under load.",
     highlights: [
       "Converted stored procedures into C# APIs.",
       "Verified stored procedures to confirm consistent behavior after conversion.",
@@ -93,14 +93,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     title: "Citrix Workspace Migration",
-    context: "AIG Insurance (Thailand) · 2014 – 2015",
+    context: "AEVER · onsite AIG Insurance (Thailand) · 2014 – 2015",
     role: "Programmer · Head of Project",
     summary:
       "Led the upgrade of legacy Microsoft Access 97 applications to Windows applications on the Citrix platform.",
     highlights: [
       "Planned timelines and assigned tasks across the programmers.",
       "Reported progress and performance to the PM.",
-      "Rebuilt the applications in C# and VB, verified with test scenarios.",
+      "Upgraded Access 97 applications to C# and VB Windows applications, and tested authorization and distribution-report applications against requirements.",
     ],
     tags: ["C#", "VB", "Project leadership", "Migration"],
   },
@@ -135,6 +135,8 @@ export const experience: Job[] = [
       "Built and maintained Next.js web application features for a new-generation POS system.",
       "Applied lazy loading and code splitting to cut page load time.",
       "Refactored features for scalability and maintainability.",
+      "Diagnosed application issues, resolved front-end defects and delivered fixes aligned with SA requirements.",
+      "Supported users on-site and resolved usage issues.",
     ],
   },
   {
@@ -150,21 +152,22 @@ export const experience: Job[] = [
   },
   {
     title: "Programmer",
-    company: "PTT Digital Solutions Co., Ltd. (Outsource)",
+    company: "Extend IT Resource Co., Ltd. (onsite PTT Digital Solutions)",
     period: "03/2019 – 02/2023",
     projects: "Credit Risk (Smile Trade) · E-Ticket",
     points: [
       "Converted stored procedures into C# APIs and verified their behavior.",
       "Automated and performance-tested applications with Apache JMeter.",
       "Built the e-ticket queue-saving function and an e-mail notification feature with configurable workflow.",
+      "Supported production issues and data-loading enhancements, and adjusted GUI pages to match requirements.",
     ],
   },
   {
     title: "Programmer",
-    company: "Advanced Info Service Co., Ltd. (Outsource)",
+    company: "Fovea Tech Co., Ltd (onsite Advanced Info Service)",
     period: "07/2016 – 03/2019",
     projects:
-      "Complaint Management System · Competency Base Pay · Knowledge Base for CP Service Information · Insightsurvey",
+      "Complaint Management System · Competency Base Pay (CBP) · Knowledge Base for CP Service Information · Insightsurvey",
     points: [
       "Delivered four business applications from requirements through implementation.",
       "Built survey web pages and reports; fixed bugs and supported users.",
@@ -172,12 +175,13 @@ export const experience: Job[] = [
   },
   {
     title: "Programmer",
-    company: "AIG Insurance (Thailand) Public Co., Ltd.",
+    company: "AEVER Co., Ltd. (onsite AIG Insurance (Thailand))",
     period: "07/2014 – 12/2015",
-    projects: "Citrix Workspace · Application Authorization and OIC Distribution Report",
+    projects: "Citrix Workspace · Application Authorization Citrix and OIC Distribution Report",
     points: [
       "Led the Citrix application project and reported progress to the PM.",
       "Upgraded legacy Microsoft Access 97 applications to C# and VB Windows applications.",
+      "Designed, developed and tested authorization and distribution-report applications against requirements.",
     ],
   },
 ];
