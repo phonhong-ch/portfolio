@@ -13,6 +13,7 @@ const nav = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#work", label: "Work" },
+  { href: "#personal-projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
@@ -148,21 +149,38 @@ export default function Home() {
 
           {demoProjects.length > 0 && (
             <>
-              <h3 className="sub">Personal projects</h3>
+              <h3 className="sub" id="personal-projects">Personal projects</h3>
+              <p className="note">Independent work in game development and animated content production, using AI-assisted workflows alongside programming and creative review.</p>
               <div className="cases">
                 {demoProjects.map((p) => (
                   <article className="card case" key={p.title}>
+                    <figure className="project-art">
+                      <Image src={p.image} alt={p.imageAlt} width={1254} height={1254} sizes="(max-width: 720px) 100vw, 440px" />
+                      <figcaption>{p.caption}</figcaption>
+                    </figure>
+                    <p className="meta">{p.category}</p>
                     <h3>{p.title}</h3>
+                    <p className="project-status">{p.status}</p>
                     <p>{p.description}</p>
+                    <ul className="bullets">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                    <details className="project-details">
+                      <summary>Explore {p.title}</summary>
+                      {p.sections.map((section) => (
+                        <section key={section.title}>
+                          <h4>{section.title}</h4>
+                          <p>{section.text}</p>
+                        </section>
+                      ))}
+                    </details>
                     <ul className="chips">
                       {p.tags.map((t) => (
                         <li key={t}>{t}</li>
                       ))}
                     </ul>
-                    <p className="links">
+                    {(p.demo || p.repo) && <p className="links">
                       {p.demo && <a href={p.demo}>Live demo</a>}
                       {p.repo && <a href={p.repo}>Source</a>}
-                    </p>
+                    </p>}
                   </article>
                 ))}
               </div>

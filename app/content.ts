@@ -114,8 +114,60 @@ export type DemoProject = {
   tags: string[];
   repo?: string;
   demo?: string;
+  category: string;
+  status: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  highlights: string[];
+  sections: { title: string; text: string }[];
 };
-export const demoProjects: DemoProject[] = [];
+export const demoProjects: DemoProject[] = [
+  {
+    title: "Dune Runner",
+    category: "Game development",
+    status: "In development · Windows PC",
+    description: "A low-poly desert driving and survival game about delivering supplies across challenging routes. A personal project combining C# gameplay programming, vehicle systems, mission design and game UI.",
+    image: "/projects/dune-runner.png",
+    imageAlt: "Dune Runner concept artwork showing a red pickup truck crossing desert dunes",
+    caption: "Project concept artwork — not an in-game screenshot.",
+    tags: ["Unity 6", "C#", "URP", "UI Toolkit", "Input System", "AI-assisted development"],
+    highlights: [
+      "Vehicle handling, engine behavior, recovery, cockpit instruments and driving feedback.",
+      "Supply-delivery missions, route design, cargo-related gameplay and mission progression.",
+      "Persistent progress, configurable controls and a multilingual interface.",
+    ],
+    sections: [
+      { title: "Driving & gameplay", text: "The Unity project contains truck-control, engine, impact, recovery, dust and audio systems, alongside delivery missions and different ground surfaces. These systems connect the driving experience with the mission objectives." },
+      { title: "World & route tools", text: "Spline-based road tools support terrain and route construction. Mission 1 focuses on a refugee supply run; Mission 2 introduces water delivery and cargo weight. Further mission progression is documented as a development plan." },
+      { title: "UI & accessibility", text: "UI Toolkit screens cover the main menu, missions, garage, settings and results. Keyboard and controller input are supported, with localization resources for Thai, English, Japanese and Korean." },
+      { title: "Save reliability", text: "The C# save system writes to a temporary file before replacing the main save, keeps a backup and falls back when a save is damaged. Progress and credits are written together to keep a delivery result consistent." },
+      { title: "Development approach & status", text: "An AI-assisted personal project combining game design, implementation, asset integration and iterative review. Windows builds and development test scenes exist. Steam is the intended release platform; this portfolio does not present the game as a published release or a browser demo." },
+    ],
+  },
+  {
+    title: "Lulunori World",
+    category: "Content creation & production tools",
+    status: "In production · Children's animation",
+    description: "An AI-assisted children's animation project built around original characters and story-led learning. Alongside the content, the project includes local tools for planning episodes, organizing assets and reviewing individual scenes.",
+    image: "/projects/lulunori-world.png",
+    imageAlt: "Lulunori World character artwork with five colorful animal adventurers",
+    caption: "Character artwork from the content project.",
+    tags: ["Python", "HTML / JavaScript", "JSON", "ComfyUI", "FFmpeg", "AI-assisted production"],
+    highlights: [
+      "Episode planning from learning objective and script through storyboard, sound and quality review.",
+      "A Scene Desk bringing scene prompts, dialogue, reference images and delivery status together.",
+      "Versioned scene assets and video checks for duration, frame count and continuity.",
+    ],
+    sections: [
+      { title: "Story & characters", text: "The production workspace organizes character references, environment references, scripts and storyboards for Lulunori World. Episode planning connects a learning objective with story, play and moments of audience participation." },
+      { title: "Production workflow", text: "A Python command-line scaffold organizes 15 stages, from the initial idea to a YouTube delivery package. It checks project and episode structure; creative quality and publishing decisions remain separate review steps." },
+      { title: "Scene Desk", text: "Python tooling assembles a local HTML review interface from JSON scene data. It brings prompts, English dialogue, motion reference images, clip links and per-scene status into one place to support revisions and handoff." },
+      { title: "Media & quality checks", text: "The workflow includes AI-generated imagery and animation, voice references, local ComfyUI experiments and FFmpeg-based video processing. Delivery records track versions, duration, resolution and frame counts, with visual checks for character and shot continuity." },
+      { title: "Creative role & status", text: "A personal content project combining creative direction, AI-assisted media production, workflow organization and review. Episode 1 has selected scene deliveries and ongoing revisions. Individual scene completion does not mean a full episode is published; a public channel link will be added when available." },
+    ],
+  },
+];
 
 export type Job = {
   title: string;

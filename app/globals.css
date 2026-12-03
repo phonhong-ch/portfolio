@@ -476,3 +476,15 @@ h3 {
     transition: none;
   }
 }
+
+/* Personal projects retain the existing card layout and color palette. */
+.project-art { margin: 0 0 8px; }
+.project-art img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.project-art figcaption { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+.project-status { font-size: 0.875rem; color: var(--accent); font-weight: 600; }
+.project-details { border-top: 1px solid var(--line); padding-top: 12px; }
+.project-details summary { cursor: pointer; font-weight: 600; padding-block: 6px; }
+.project-details section { margin-top: 18px; }
+.project-details h4 { margin: 0 0 6px; font-size: 1rem; }
+.project-details p { font-size: 1rem; }
+.cases { align-items: start; }
