@@ -163,6 +163,20 @@ export default function Home() {
                     <p className="project-status">{p.status}</p>
                     <p>{p.description}</p>
                     <ul className="bullets">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+                    {p.gallery && p.gallery.length > 0 && (
+                      <section className="project-gallery" aria-label={`${p.title} screenshots`}>
+                        <h4>In-game screenshots</h4>
+                        <p className="meta">Development screenshots. Select an image to view full size.</p>
+                        {p.gallery.map((shot) => (
+                          <figure key={shot.src}>
+                            <a href={shot.src} target="_blank" rel="noopener noreferrer" aria-label={`${shot.caption} (opens full image in a new tab)`}>
+                              <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 720px) 100vw, 440px" />
+                            </a>
+                            <figcaption>{shot.caption}</figcaption>
+                          </figure>
+                        ))}
+                      </section>
+                    )}
                     <details className="project-details">
                       <summary>Explore {p.title}</summary>
                       {p.sections.map((section) => (

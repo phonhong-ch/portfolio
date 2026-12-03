@@ -488,3 +488,10 @@ h3 {
 .project-details h4 { margin: 0 0 6px; font-size: 1rem; }
 .project-details p { font-size: 1rem; }
 .cases { align-items: start; }
+
+.project-gallery { display: grid; gap: 14px; margin-block: 8px; }
+.project-gallery h4 { margin: 0; font-size: 1rem; }
+.project-gallery figure { margin: 0; }
+.project-gallery a { display: block; border-radius: 10px; }
+.project-gallery img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.project-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: 0.875rem; }

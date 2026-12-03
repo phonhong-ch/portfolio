@@ -119,6 +119,7 @@ export type DemoProject = {
   image: string;
   imageAlt: string;
   caption: string;
+  gallery?: { src: string; alt: string; caption: string; width: number; height: number }[];
   highlights: string[];
   sections: { title: string; text: string }[];
 };
@@ -131,6 +132,11 @@ export const demoProjects: DemoProject[] = [
     image: "/projects/dune-runner.png",
     imageAlt: "Dune Runner concept artwork showing a red pickup truck crossing desert dunes",
     caption: "Project concept artwork — not an in-game screenshot.",
+    gallery: [
+      { src: "/projects/dune-runner-driving.png", alt: "Dune Runner pickup driving on a desert road with mission objective, fuel, heat and speed HUD", caption: "Driving & HUD — refugee supply mission", width: 1600, height: 900 },
+      { src: "/projects/dune-runner-base.png", alt: "Dune Runner supply base with a warehouse, water tower and red pickup", caption: "Supply base — environment and level design", width: 1920, height: 1080 },
+      { src: "/projects/dune-runner-water.png", alt: "Dune Runner water delivery with four barrels and an 800 kg cargo notification", caption: "Water delivery — cargo weight and mission feedback", width: 1600, height: 900 },
+    ],
     tags: ["Unity 6", "C#", "URP", "UI Toolkit", "Input System", "AI-assisted development"],
     highlights: [
       "Vehicle handling, engine behavior, recovery, cockpit instruments and driving feedback.",
